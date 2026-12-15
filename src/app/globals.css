@@ -2,12 +2,25 @@
 * { box-sizing: border-box; }
 
 :root {
-    --deep-green: #2b1b16;
-    --sun-gold: #c9a646;
-    --berbere-red: #7A1F1F;
-    --injera-cream: #FAF4E6;
-    --coffee-brown: #2A2A2A;
-    --border-soft: rgba(0,0,0,0.12);
+    /* New semantic variables — restaurants with Sanity branding override these via
+       inline styles on the .page element. The values here are defaults used when a
+       restaurant has no Sanity branding set. */
+    --brand-primary:      #7A1F1F;
+    --brand-secondary:    #c9a646;
+    --accent:             #7A1F1F;
+    --background:         #FAF4E6;
+    --text-primary:       #2A2A2A;
+    --cta-button:         #c9a646;
+    --cta-button-text:    #2b1f0e;
+
+    /* Legacy variable aliases — these reference the new variables so existing CSS
+       rules automatically pick up Sanity values without being rewritten. */
+    --deep-green:         #2b1b16;
+    --sun-gold:           var(--cta-button);
+    --berbere-red:        var(--brand-primary);
+    --injera-cream:       var(--background);
+    --coffee-brown:       var(--text-primary);
+    --border-soft:        rgba(0,0,0,0.12);
 }
 
 body {

@@ -76,6 +76,16 @@ type Restaurant = {
   menuUrl?: string;
   reservationUrl?: string;
   schemaEnabled?: boolean;
+  brandPrimaryColor?: string;
+  brandSecondaryColor?: string;
+  accentColor?: string;
+  backgroundColor?: string;
+  textPrimaryColor?: string;
+  ctaButtonColor?: string;
+  ctaButtonTextColor?: string;
+  headingFont?: string;
+  bodyFont?: string;
+  lightDarkPreference?: string;
 };
 
 async function getDish(rs: string, ds: string): Promise<Dish | null> {
@@ -151,10 +161,20 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
         "zip":    address.zip,
         "country": address.country
       },
-      sameAsLinks,
-      menuUrl,
+            menuUrl,
       reservationUrl,
-      schemaEnabled
+      schemaEnabled,
+      "brandPrimaryColor":    brandPrimaryColor.hex,
+      "brandSecondaryColor":  brandSecondaryColor.hex,
+      "accentColor":          accentColor.hex,
+      "backgroundColor":      backgroundColor.hex,
+      "textPrimaryColor":     textPrimaryColor.hex,
+      "ctaButtonColor":       ctaButtonColor.hex,
+      "ctaButtonTextColor":   ctaButtonTextColor.hex,
+      headingFont,
+      bodyFont,
+      lightDarkPreference
+    }
     }
   `;
   return client.fetch(query, { rs });

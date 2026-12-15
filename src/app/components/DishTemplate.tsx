@@ -1,3 +1,4 @@
+﻿import type { CSSProperties } from "react";
 import { PortableText } from "@portabletext/react";
 import WistiaEmbed from "./WistiaEmbed";
 import ShareButton from "./ShareButton";
@@ -43,6 +44,17 @@ export default function DishTemplate({
   restaurantTagline,
   prevDishSlug,
   nextDishSlug,
+
+  brandPrimaryColor,
+  brandSecondaryColor,
+  accentColor,
+  backgroundColor,
+  textPrimaryColor,
+  ctaButtonColor,
+  ctaButtonTextColor,
+  headingFont,
+  bodyFont,
+  lightDarkPreference,
 }: {
   title: string;
   subtitle: string;
@@ -64,6 +76,17 @@ export default function DishTemplate({
   restaurantTagline?: string;
   prevDishSlug?: string;
   nextDishSlug?: string;
+
+  brandPrimaryColor?: string;
+  brandSecondaryColor?: string;
+  accentColor?: string;
+  backgroundColor?: string;
+  textPrimaryColor?: string;
+  ctaButtonColor?: string;
+  ctaButtonTextColor?: string;
+  headingFont?: string;
+  bodyFont?: string;
+  lightDarkPreference?: string;
 }) {
   const g0 = gallery?.[0];
   const g1 = gallery?.[1];
@@ -89,7 +112,22 @@ const nextHref = nextDishSlug
   const displayTagline = restaurantTagline ?? fallback.tagline;
 
   return (
-    <div className="page" data-restaurant={restaurantSlug}>
+      <div
+      className="page"
+      data-restaurant={restaurantSlug}
+      data-theme={lightDarkPreference}
+      style={{
+        "--brand-primary":    brandPrimaryColor,
+        "--brand-secondary":  brandSecondaryColor,
+        "--accent":           accentColor,
+        "--background":       backgroundColor,
+        "--text-primary":     textPrimaryColor,
+        "--cta-button":       ctaButtonColor,
+        "--cta-button-text":  ctaButtonTextColor,
+        "--heading-font":     headingFont,
+        "--body-font":        bodyFont,
+      } as CSSProperties}
+    >
       <a href="#" className="return-directory">
         ← Return to Restaurant Directory
       </a>
