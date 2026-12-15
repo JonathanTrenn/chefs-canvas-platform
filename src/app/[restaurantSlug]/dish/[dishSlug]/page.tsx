@@ -175,7 +175,6 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
       bodyFont,
       lightDarkPreference
     }
-    }
   `;
   return client.fetch(query, { rs });
 }
@@ -273,6 +272,16 @@ export default async function DishPage(props: {
         restaurantTagline={restaurant?.tagline}
         prevDishSlug={dish.prevDishSlug}
         nextDishSlug={dish.nextDishSlug}
+        brandPrimaryColor={restaurant?.brandPrimaryColor}
+        brandSecondaryColor={restaurant?.brandSecondaryColor}
+        accentColor={restaurant?.accentColor}
+        backgroundColor={restaurant?.backgroundColor}
+        textPrimaryColor={restaurant?.textPrimaryColor}
+        ctaButtonColor={restaurant?.ctaButtonColor}
+        ctaButtonTextColor={restaurant?.ctaButtonTextColor}
+        headingFont={restaurant?.headingFont}
+        bodyFont={restaurant?.bodyFont}
+        lightDarkPreference={restaurant?.lightDarkPreference}
       />
     </>
   );
