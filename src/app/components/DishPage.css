@@ -264,20 +264,6 @@
 
 /* ── Restaurant Theme Overrides ─────────────────────────── */
 
-/* Rosa & Figlio — Warm Tuscan */
-.page[data-restaurant="rosa-figlio"] {
-    --berbere-red: #7B2D1E;
-    --sun-gold: #C8962A;
-    --injera-cream: #FAF6EF;
-    --coffee-brown: #1A1208;
-}
-.page[data-restaurant="rosa-figlio"] .hero-video {
-    background: radial-gradient(circle at top, #7B2D1E 0, #3D1A0E 55%, #1A0A06 100%);
-}
-.page[data-restaurant="rosa-figlio"] .cta-panel {
-    background: linear-gradient(150deg, #7B2D1E, #A0402E);
-}
-
 /* Ember & Oak — Dark Charcoal */
 .page[data-restaurant="ember-and-oak"] {
     --berbere-red: #C23B2B;
@@ -339,140 +325,10 @@
     background: linear-gradient(150deg, #2B3D2B, #5B7A42);
 }
 
-/* Seasons 52 — Fresh Green */
-[data-restaurant="seasons-52"] {
-    --berbere-red: #729A4C;
-    --injera-cream: #faf6ef;
-    --coffee-brown: #2c1a0e;
-    --deep-green: #2d4a1e;
-    --sun-gold: #729A4C;
-    --border-soft: rgba(0,0,0,0.12);
-}
-
-[data-restaurant="seasons-52"] body,
-[data-restaurant="seasons-52"] .dish-page-body {
-    background: radial-gradient(circle at top, #2d4a1e, #0a1a05 60%);
-}
-
-[data-restaurant="seasons-52"] .hero-video {
-    background: radial-gradient(circle at top, #4a7a2e 0, #1a3a10 55%, #0a1a05 100%);
-}
-
-[data-restaurant="seasons-52"] .nav-button {
-    background: #f0e8d8;
-    color: #2c1a0e;
-}
-
-[data-restaurant="seasons-52"] .nav-button:hover {
-    background: #e8dcc8;
-}
-
-[data-restaurant="seasons-52"] .cta-panel {
-    background: linear-gradient(150deg, #2d4a1e, #4a7a2e);
-}
-
-[data-restaurant="seasons-52"] .cta-button.primary {
-    background: #729A4C;
-    color: #ffffff;
-}
-
-[data-restaurant="seasons-52"] .story-title {
-    color: #1a1a1a;
-}
-
-[data-restaurant="seasons-52"] .dish-title {
-    color: #2c1a0e;
-}
-
-[data-restaurant="seasons-52"] .features-list li::marker {
-    color: #729A4C;
-}
-[data-restaurant="seasons-52"] .features-list ul {
-    color: #3b241a;
-}
-[data-restaurant="seasons-52"] .quote-bubble {
-    background: #2d4a1e;
-}
-[data-restaurant="seasons-52"] .quote-bubble::after {
-    border-top-color: #2d4a1e;
-}
-[data-restaurant="seasons-52"] .gallery-item {
-    background: #d8e8c8;
-}
-
-[data-restaurant="seasons-52"] .logo-placeholder,
-[data-restaurant="seasons-52"] .qr-box-header {
-    background: #e8f0d8;
-    color: #2d4a1e;
-}
-
-[data-restaurant="seasons-52"] .logo-placeholder .mark {
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    opacity: 0.9;
-    margin-top: 4px;
-}
-
 .logo-placeholder .mark {
     display: block;
     font-size: 0.7rem;
     letter-spacing: 0.18em;
     opacity: 0.9;
     margin-top: 4px;
-}/* Austin Grill — Tex-Mex Warm */
-[data-restaurant="austin-grill"] {
-    --berbere-red: #D4A017;
-    --injera-cream: #FDF4E7;
-    --coffee-brown: #2A1A0E;
-    --deep-green: #8B3A0F;
-    --sun-gold: #D4A017;
-    --border-soft: rgba(0,0,0,0.12);
-}
-
-[data-restaurant="austin-grill"] .hero-video {
-    background: radial-gradient(circle at top, #D4A017 0, #8B3A0F 55%, #2A1A0E 100%);
-}
-
-[data-restaurant="austin-grill"] .cta-panel {
-    background: linear-gradient(150deg, #8B3A0F, #D4A017);
-}
-
-[data-restaurant="austin-grill"] .nav-button {
-    background: #FDF4E7;
-    color: #2A1A0E;
-}
-
-[data-restaurant="austin-grill"] .nav-button:hover {
-    background: #F5E8CC;
-}
-
-[data-restaurant="austin-grill"] .story-title {
-    color: #8B3A0F;
-}
-
-[data-restaurant="austin-grill"] .dish-title {
-    color: #2A1A0E;
-}
-
-[data-restaurant="austin-grill"] .features-list li::marker {
-    color: #D4A017;
-}
-
-[data-restaurant="austin-grill"] .quote-bubble {
-    background: #8B3A0F;
-}
-
-[data-restaurant="austin-grill"] .quote-bubble::after {
-    border-top-color: #8B3A0F;
-}
-
-[data-restaurant="austin-grill"] .gallery-item {
-    background: #F5E8CC;
-}
-
-[data-restaurant="austin-grill"] .logo-placeholder,
-[data-restaurant="austin-grill"] .qr-box-header {
-    background: #F5E8CC;
-    color: #2A1A0E;
 }
