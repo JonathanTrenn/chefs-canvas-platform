@@ -76,6 +76,16 @@ type Restaurant = {
   menuUrl?: string;
   reservationUrl?: string;
   schemaEnabled?: boolean;
+  brandPrimaryColor?: string;
+  brandSecondaryColor?: string;
+  accentColor?: string;
+  backgroundColor?: string;
+  textPrimaryColor?: string;
+  ctaButtonColor?: string;
+  ctaButtonTextColor?: string;
+  headingFont?: string;
+  bodyFont?: string;
+  lightDarkPreference?: string;
 };
 
 async function getDish(rs: string, ds: string): Promise<Dish | null> {
@@ -154,7 +164,17 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
       sameAsLinks,
       menuUrl,
       reservationUrl,
-      schemaEnabled
+      schemaEnabled,
+      "brandPrimaryColor":    brandPrimaryColor.hex,
+      "brandSecondaryColor":  brandSecondaryColor.hex,
+      "accentColor":          accentColor.hex,
+      "backgroundColor":      backgroundColor.hex,
+      "textPrimaryColor":     textPrimaryColor.hex,
+      "ctaButtonColor":       ctaButtonColor.hex,
+      "ctaButtonTextColor":   ctaButtonTextColor.hex,
+      headingFont,
+      bodyFont,
+      lightDarkPreference
     }
   `;
   return client.fetch(query, { rs });
@@ -253,6 +273,16 @@ export default async function DishPage(props: {
         restaurantTagline={restaurant?.tagline}
         prevDishSlug={dish.prevDishSlug}
         nextDishSlug={dish.nextDishSlug}
+        brandPrimaryColor={restaurant?.brandPrimaryColor}
+        brandSecondaryColor={restaurant?.brandSecondaryColor}
+        accentColor={restaurant?.accentColor}
+        backgroundColor={restaurant?.backgroundColor}
+        textPrimaryColor={restaurant?.textPrimaryColor}
+        ctaButtonColor={restaurant?.ctaButtonColor}
+        ctaButtonTextColor={restaurant?.ctaButtonTextColor}
+        headingFont={restaurant?.headingFont}
+        bodyFont={restaurant?.bodyFont}
+        lightDarkPreference={restaurant?.lightDarkPreference}
       />
     </>
   );
