@@ -161,7 +161,8 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
         "zip":    address.zip,
         "country": address.country
       },
-            menuUrl,
+      sameAsLinks,
+      menuUrl,
       reservationUrl,
       schemaEnabled,
       "brandPrimaryColor":    brandPrimaryColor.hex,
