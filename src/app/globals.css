@@ -332,14 +332,14 @@ body {
     letter-spacing: 0.06em;
     text-transform: none;
     margin-bottom: 8px;
-    color: var(--brand-primary);
+    color: var(--text-primary);
     text-align: center;
 }
 
 .story-body {
     font-size: 0.96rem;
     line-height: 1.6;
-    color: var(--brand-primary);
+    color: var(--text-primary);
 }
 
 .features-wrapper {
@@ -356,7 +356,7 @@ body {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 10px;
-    color: var(--brand-primary);
+    color: var(--text-primary);
 }
 
 .features-list {
@@ -364,16 +364,17 @@ body {
     gap: 40px;
     text-align: left;
     font-size: 0.9rem;
-    color: var(--brand-primary);
+    color: var(--text-primary);
 }
 
 .features-list ul {
     margin: 0;
     padding-left: 18px;
+    color: var(--text-primary);
 }
 
 .features-list li::marker {
-    color: var(--berbere-red);
+        color: var(--text-primary);
 }
 
 .quote-column {
