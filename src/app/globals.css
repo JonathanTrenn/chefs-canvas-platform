@@ -93,12 +93,12 @@ body {
 .qr-box-header {
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: #efe0c9;
+    background: color-mix(in srgb, var(--background) 90%, var(--text-primary));
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #5a3b2c;
+    color: var(--text-primary);
     font-size: 0.8rem;
     padding: 8px;
 }
@@ -228,8 +228,8 @@ body {
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid rgba(0,0,0,0.18);
-    background: #f3e3ce;
-    color: #4a2c20;
+    background: color-mix(in srgb, var(--background) 90%, var(--text-primary));
+    color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -242,7 +242,7 @@ body {
 }
 
 .nav-button:hover {
-    background: #ecd6bc;
+background: color-mix(in srgb, var(--background) 82%, var(--text-primary));
 }
 
 /* CTA COLUMN */
