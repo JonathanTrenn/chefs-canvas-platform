@@ -249,7 +249,7 @@ body {
 .cta-panel {
     grid-column: 2 / 3;
     height: 480px;
-    background: linear-gradient(150deg, var(--brand-primary), var(--brand-secondary));
+    background: linear-gradient(150deg, var(--brand-secondary), color-mix(in srgb, var(--brand-secondary) 60%, #000));
     color: #fdf7eb;
     border-radius: 14px;
     padding: 18px;
@@ -382,7 +382,7 @@ body {
 }
 
 .quote-bubble {
-    background: #3a241a;
+    background: var(--brand-secondary);
     color: #fdf3e7;
     padding: 14px;
     border-radius: 18px;
@@ -406,7 +406,7 @@ body {
     position: absolute;
     bottom: -14px;
     left: 20px;
-    border-top: 14px solid #3a241a;
+    border-top: 14px solid var(--brand-secondary);
     border-left: 14px solid transparent;
     border-right: 14px solid transparent;
 }
