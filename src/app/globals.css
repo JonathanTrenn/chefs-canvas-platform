@@ -131,12 +131,12 @@ body {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--berbere-red);
+    color: var(--text-primary);
 }
 
 .dish-subtitle {
     font-size: 0.98rem;
-    color: #654030;
+    color: var(--text-primary);
     margin-top: 4px;
 }
 
