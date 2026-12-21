@@ -11,6 +11,7 @@ type Restaurant = {
   backgroundColor?: string;
   textPrimaryColor?: string;
   accentColor?: string;
+  brandPrimaryColor?: string;
   headingFont?: string;
   bodyFont?: string;
   websiteUrl?: string;
@@ -81,6 +82,7 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
             "backgroundColor": backgroundColor.hex,
       "textPrimaryColor": textPrimaryColor.hex,
       "accentColor": accentColor.hex,
+      "brandPrimaryColor": brandPrimaryColor.hex,
       headingFont, bodyFont, websiteUrl
     }`,
     { rs }
@@ -159,6 +161,7 @@ export default async function MenuPage(props: {
   const bg = restaurant.backgroundColor ?? d.background;
   const textColor = restaurant.textPrimaryColor ?? d.text;
   const accent = restaurant.accentColor ?? d.accent;
+  const brandPrimary = restaurant.brandPrimaryColor ?? accent;
   const hFont = restaurant.headingFont ?? "Georgia, serif";
   const bFont = restaurant.bodyFont ?? "Georgia, serif";
 
@@ -194,7 +197,7 @@ export default async function MenuPage(props: {
 
         {grouped.map(({ courseType, dishes: sd }) => (
           <section key={courseType} style={{ marginBottom: "36px" }}>
-            <div style={{ fontSize: "0.95rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "12px", color: accent, borderBottom: `1px solid ${d.sectionBorder}`, paddingBottom: "8px", fontFamily: hFont }}>
+            <div style={{ fontSize: "0.95rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "12px", color: `color-mix(in srgb, ${brandPrimary} 70%, #000)`, borderBottom: `1px solid ${d.sectionBorder}`, paddingBottom: "8px", fontFamily: hFont }}>
               {getCourseLabel(courseType, menu.courseLabelOverrides)}
             </div>
             {sd.map((dish) => (
@@ -206,7 +209,7 @@ export default async function MenuPage(props: {
                         <a href={`/${rs}/dish/${dish.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", borderBottom: `1px dotted ${d.linkColor}` }}>
                           {dish.title}
                         </a>
-                        <span style={{ marginLeft: "8px", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, opacity: 0.95 }}>
+                        <span style={{ marginLeft: "8px", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", color: `color-mix(in srgb, ${brandPrimary} 70%, #000)`, opacity: 0.95 }}>
                           Featured Dish
                         </span>
                       </>
