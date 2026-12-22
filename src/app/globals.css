@@ -570,7 +570,9 @@ iframe, video, img {
     text-decoration: none;
     color: #4a2c20;
     font-size: 0.9rem;
-}/* Heading fonts */
+}
+
+/* Heading fonts */
 .dish-title,
 .story-title,
 .features-title,
