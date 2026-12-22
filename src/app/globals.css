@@ -25,9 +25,14 @@
 
 body {
     margin: 0;
-    background: radial-gradient(circle at top, #5a2d2a, #1b0d0c 60%);
-    font-family: "Georgia", "Times New Roman", serif;
+        background: #1b0d0c;
+    font-family: var(--body-font, "Georgia"), "Times New Roman", serif;
     color: var(--coffee-brown);
+}
+
+.restaurant-frame {
+    min-height: 100vh;
+    background: color-mix(in srgb, var(--brand-primary) 50%, #000);
 }
 
 .page {
@@ -93,12 +98,12 @@ body {
 .qr-box-header {
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: #efe0c9;
+    background: color-mix(in srgb, var(--background) 92%, var(--brand-primary));
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #5a3b2c;
+    color: var(--text-primary);
     font-size: 0.8rem;
     padding: 8px;
 }
@@ -131,12 +136,12 @@ body {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--berbere-red);
+    color: color-mix(in srgb, var(--brand-primary) 70%, #000);
 }
 
 .dish-subtitle {
     font-size: 0.98rem;
-    color: #654030;
+    color: color-mix(in srgb, var(--brand-primary) 70%, #000);
     margin-top: 4px;
 }
 
@@ -166,7 +171,7 @@ body {
 .hero-video {
     width: 100%;
     height: 480px;
-    background: radial-gradient(circle at top, #7A1F1F 0, #3b1a14 55%, #120705 100%);
+    background: radial-gradient(circle at top, var(--brand-primary) 0%, #1a1a1a 55%, #000 100%);
     border-radius: 14px;
     position: relative;
     overflow: hidden;
@@ -228,8 +233,8 @@ body {
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid rgba(0,0,0,0.18);
-    background: #f3e3ce;
-    color: #4a2c20;
+    background: color-mix(in srgb, var(--background) 92%, var(--brand-primary));
+    color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -242,14 +247,14 @@ body {
 }
 
 .nav-button:hover {
-    background: #ecd6bc;
+background: color-mix(in srgb, var(--background) 84%, var(--brand-primary));
 }
 
 /* CTA COLUMN */
 .cta-panel {
     grid-column: 2 / 3;
     height: 480px;
-    background: linear-gradient(150deg, #5a1a1a, #a0402e);
+    background: linear-gradient(150deg, var(--brand-secondary), color-mix(in srgb, var(--brand-secondary) 60%, #000));
     color: #fdf7eb;
     border-radius: 14px;
     padding: 18px;
@@ -332,14 +337,14 @@ body {
     letter-spacing: 0.06em;
     text-transform: none;
     margin-bottom: 8px;
-    color: #1a1a1a;
+    color: var(--text-primary);
     text-align: center;
 }
 
 .story-body {
     font-size: 0.96rem;
     line-height: 1.6;
-    color: #4a3124;
+    color: var(--text-primary);
 }
 
 .features-wrapper {
@@ -356,7 +361,7 @@ body {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 10px;
-    color: #3e281d;
+    color: var(--text-primary);
 }
 
 .features-list {
@@ -364,16 +369,17 @@ body {
     gap: 40px;
     text-align: left;
     font-size: 0.9rem;
-    color: #3f291e;
+    color: var(--text-primary);
 }
 
 .features-list ul {
     margin: 0;
     padding-left: 18px;
+    color: var(--text-primary);
 }
 
 .features-list li::marker {
-    color: var(--berbere-red);
+        color: var(--text-primary);
 }
 
 .quote-column {
@@ -381,7 +387,7 @@ body {
 }
 
 .quote-bubble {
-    background: #3a241a;
+    background: var(--brand-secondary);
     color: #fdf3e7;
     padding: 14px;
     border-radius: 18px;
@@ -405,7 +411,7 @@ body {
     position: absolute;
     bottom: -14px;
     left: 20px;
-    border-top: 14px solid #3a241a;
+    border-top: 14px solid var(--brand-secondary);
     border-left: 14px solid transparent;
     border-right: 14px solid transparent;
 }
@@ -564,4 +570,13 @@ iframe, video, img {
     text-decoration: none;
     color: #4a2c20;
     font-size: 0.9rem;
+}
+
+/* Heading fonts */
+.dish-title,
+.story-title,
+.features-title,
+.cta-title,
+.logo-placeholder {
+    font-family: var(--heading-font, "Georgia"), serif;
 }

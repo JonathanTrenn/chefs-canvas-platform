@@ -21,6 +21,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Cormorant+Garamond&family=Libre+Baskerville&family=EB+Garamond&family=Lora&family=Merriweather&family=DM+Serif+Display&family=Bodoni+Moda&family=Fraunces&family=Montserrat&family=Raleway&family=Poppins&family=Source+Sans+3&family=Lato&family=Open+Sans&family=Manrope&family=Work+Sans&family=Nunito+Sans&family=Inter&family=Mulish&display=swap"
+        />
       </head>
       <body>{children}</body>
     </html>

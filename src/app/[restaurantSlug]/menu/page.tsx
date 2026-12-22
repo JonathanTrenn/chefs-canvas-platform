@@ -11,6 +11,7 @@ type Restaurant = {
   backgroundColor?: string;
   textPrimaryColor?: string;
   accentColor?: string;
+  brandPrimaryColor?: string;
   headingFont?: string;
   bodyFont?: string;
   websiteUrl?: string;
@@ -52,27 +53,7 @@ const COURSE_LABELS: Record<string, string> = {
   other: "Additional Items",
 };
 
-const DARK = {
-  background: "#2b201f",
-  text: "#f7ecde",
-  accent: "#f3d0ae",
-  sectionBorder: "rgba(255,255,255,0.1)",
-  dishBorder: "rgba(255,255,255,0.08)",
-  linkColor: "rgba(247,236,222,0.55)",
-  backBg: "#f4e1c9",
-  backColor: "#3e2520",
-};
 
-const LIGHT = {
-  background: "#FAF4E6",
-  text: "#2A2A2A",
-  accent: "#7B2D1E",
-  sectionBorder: "rgba(0,0,0,0.15)",
-  dishBorder: "rgba(0,0,0,0.08)",
-  linkColor: "rgba(42,42,42,0.6)",
-  backBg: "#3e2520",
-  backColor: "#fdf7eb",
-};
 
 async function getRestaurant(rs: string): Promise<Restaurant | null> {
   return client.fetch(
@@ -81,6 +62,7 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
             "backgroundColor": backgroundColor.hex,
       "textPrimaryColor": textPrimaryColor.hex,
       "accentColor": accentColor.hex,
+      "brandPrimaryColor": brandPrimaryColor.hex,
       headingFont, bodyFont, websiteUrl
     }`,
     { rs }
@@ -154,11 +136,9 @@ export default async function MenuPage(props: {
 
   const { menu, dishes } = menuData;
   const grouped = groupByCourse(dishes);
-  const isDark = restaurant.lightDarkPreference === "dark";
-  const d = isDark ? DARK : LIGHT;
-  const bg = restaurant.backgroundColor ?? d.background;
-  const textColor = restaurant.textPrimaryColor ?? d.text;
-  const accent = restaurant.accentColor ?? d.accent;
+  const bg = restaurant.backgroundColor ?? "#FAF4E6";
+  const textColor = restaurant.textPrimaryColor ?? "#2A2A2A";
+  const brandPrimary = restaurant.brandPrimaryColor ?? textColor;
   const hFont = restaurant.headingFont ?? "Georgia, serif";
   const bFont = restaurant.bodyFont ?? "Georgia, serif";
 
@@ -183,7 +163,7 @@ export default async function MenuPage(props: {
               {menu.introText}
             </div>
           )}
-          <a href={restaurant.websiteUrl ?? "#"} style={{ display: "inline-block", marginTop: "16px", padding: "8px 16px", borderRadius: "999px", border: "1px solid rgba(0,0,0,0.2)", background: d.backBg, color: d.backColor, textDecoration: "none", fontSize: "0.85rem" }}>
+          <a href={restaurant.websiteUrl ?? "#"} style={{ display: "inline-block", marginTop: "16px", padding: "8px 16px", borderRadius: "999px", border: "1px solid rgba(0,0,0,0.2)", background: textColor, color: bg, textDecoration: "none", fontSize: "0.85rem" }}>
             Back to {restaurant.name}
           </a>
         </header>
@@ -194,19 +174,19 @@ export default async function MenuPage(props: {
 
         {grouped.map(({ courseType, dishes: sd }) => (
           <section key={courseType} style={{ marginBottom: "36px" }}>
-            <div style={{ fontSize: "0.95rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "12px", color: accent, borderBottom: `1px solid ${d.sectionBorder}`, paddingBottom: "8px", fontFamily: hFont }}>
+            <div style={{ fontSize: "0.95rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "12px", color: `color-mix(in srgb, ${brandPrimary} 70%, #000)`, borderBottom: `1px solid color-mix(in srgb, ${textColor} 15%, transparent)`, paddingBottom: "8px", fontFamily: hFont }}>
               {getCourseLabel(courseType, menu.courseLabelOverrides)}
             </div>
             {sd.map((dish) => (
-              <div key={dish.slug ?? dish.title} style={{ display: "flex", justifyContent: "space-between", gap: "16px", padding: "12px 0", borderBottom: `1px solid ${d.dishBorder}` }}>
+              <div key={dish.slug ?? dish.title} style={{ display: "flex", justifyContent: "space-between", gap: "16px", padding: "12px 0", borderBottom: `1px solid color-mix(in srgb, ${textColor} 8%, transparent)` }}>
                 <div style={{ maxWidth: "760px" }}>
                   <div style={{ fontWeight: 600, fontSize: "1rem" }}>
                     {dish.hasDishPage ? (
                       <>
-                        <a href={`/${rs}/dish/${dish.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", borderBottom: `1px dotted ${d.linkColor}` }}>
+                        <a href={`/${rs}/dish/${dish.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", borderBottom: `1px dotted color-mix(in srgb, ${textColor} 60%, transparent)` }}>
                           {dish.title}
                         </a>
-                        <span style={{ marginLeft: "8px", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, opacity: 0.95 }}>
+                        <span style={{ marginLeft: "8px", fontSize: "0.7rem", letterSpacing: "0.08em", textTransform: "uppercase", color: `color-mix(in srgb, ${brandPrimary} 70%, #000)`, opacity: 0.95 }}>
                           Featured Dish
                         </span>
                       </>

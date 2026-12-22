@@ -113,7 +113,7 @@ const nextHref = nextDishSlug
 
   return (
       <div
-      className="page"
+      className="restaurant-frame"
       data-restaurant={restaurantSlug}
       data-theme={lightDarkPreference}
       style={{
@@ -128,6 +128,7 @@ const nextHref = nextDishSlug
         "--body-font":        bodyFont,
       } as CSSProperties}
     >
+            <div className="page">
       <a href="#" className="return-directory">
         ← Return to Restaurant Directory
       </a>
@@ -334,6 +335,7 @@ const nextHref = nextDishSlug
           ) : null}
         </div>
       </section>
+            </div>
     </div>
   );
 }
