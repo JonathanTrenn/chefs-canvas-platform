@@ -93,6 +93,7 @@ async function getDish(rs: string, ds: string): Promise<Dish | null> {
     *[_type == "dish"
       && slug.current == $ds
       && restaurant->slug.current == $rs
+      && isPublished == true
     ][0]{
       title,
       description,
