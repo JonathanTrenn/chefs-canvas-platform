@@ -197,7 +197,13 @@ export function buildDishPageGraph(
         ...culinaryRegionProps,
       ];
     }
-    // Dietary
+    // Dietary — look up Sanity value in dietMap, output the full Schema.org URL
+    if (dish.suitableForDiet) {
+      const dietUrl = dietMap[dish.suitableForDiet];
+      if (dietUrl) {
+        menuItemNode["suitableForDiet"] = dietUrl;
+      }
+    }
 
 // Allergens — one additionalProperty entry per allergen, preserving prior entries
     if (dish.allergenTags && dish.allergenTags.length > 0) {
