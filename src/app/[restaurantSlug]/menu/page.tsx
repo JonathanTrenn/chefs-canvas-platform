@@ -30,7 +30,7 @@ type Dish = {
   description?: string;
   price?: number;
   courseType?: string;
-  hasDishPage: boolean;
+  isFeatured: boolean;
 };
 
 const COURSE_ORDER = [
@@ -79,15 +79,15 @@ async function getMenuWithDishes(rs: string): Promise<{ menu: Menu; dishes: Dish
         }
       },
       "dishes": *[_type == "dish" && restaurant->slug.current == $rs && isPublished == true]{
-        title, "slug": slug.current, description, price, courseType
+        title, "slug": slug.current, description, price, courseType, isFeatured
       }
     }`,
     { rs }
   );
   if (!result.menu) return null;
-  const dishes: Dish[] = (result.dishes ?? []).map((d: any) => ({
+   const dishes: Dish[] = (result.dishes ?? []).map((d: any) => ({
     ...d,
-    hasDishPage: !!d.slug,
+    isFeatured: !!d.isFeatured,
   }));
   return { menu: result.menu, dishes };
 }
@@ -181,7 +181,7 @@ export default async function MenuPage(props: {
               <div key={dish.slug ?? dish.title} style={{ display: "flex", justifyContent: "space-between", gap: "16px", padding: "12px 0", borderBottom: `1px solid color-mix(in srgb, ${textColor} 8%, transparent)` }}>
                 <div style={{ maxWidth: "760px" }}>
                   <div style={{ fontWeight: 600, fontSize: "1rem" }}>
-                    {dish.hasDishPage ? (
+                    {dish.isFeatured ? (
                       <>
                         <a href={`/${rs}/dish/${dish.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", borderBottom: `1px dotted color-mix(in srgb, ${textColor} 60%, transparent)` }}>
                           {dish.title}
