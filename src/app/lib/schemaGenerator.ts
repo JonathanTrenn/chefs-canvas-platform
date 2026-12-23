@@ -8,15 +8,17 @@
  */
 
 // ── Diet mapping ─────────────────────────────────────────────────────────────
-// Maps Sanity controlled values to Schema.org diet URLs
+// Maps Sanity "Suitable For Diet" option values to Schema.org RestrictedDiet URLs.
+// Sanity options that have no Schema.org equivalent (none, nut_free, paleo, keto)
+// are intentionally omitted — they return undefined from the lookup and produce no
+// suitableForDiet output in the structured data. This keeps the output strictly valid.
 const dietMap: Record<string, string> = {
-  vegetarian: "https://schema.org/VegetarianDiet",
-  vegan:      "https://schema.org/VeganDiet",
-  gluten_free:"https://schema.org/GlutenFreeDiet",
+  vegetarian:  "https://schema.org/VegetarianDiet",
+  vegan:       "https://schema.org/VeganDiet",
+  gluten_free: "https://schema.org/GlutenFreeDiet",
   dairy_free: "https://schema.org/DairyFreeDiet",
-  kosher:     "https://schema.org/KosherDiet",
-  halal:      "https://schema.org/HalalDiet",
-  low_carb:   "https://schema.org/LowCalorieDiet",
+  halal:       "https://schema.org/HalalDiet",
+  kosher:      "https://schema.org/KosherDiet",
 };
 
 // ── Types ─────────────────────────────────────────────────────────────────────
