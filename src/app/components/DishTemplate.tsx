@@ -17,10 +17,11 @@ type DishCta = {
 
 
 const restaurantMeta: Record<string, { name: string; tagline: string }> = {
-  "rosa-figlio": { name: "Rosa & Figlio", tagline: "TUSCAN • CHIANTI • RISOTTO" },
+  "il-cuore-di-itri": { name: "Il Cuore di Itri", tagline: "Traditional Italian Cuisine in a Rustic Setting" },
   "ember-and-oak": { name: "Ember & Oak", tagline: "FIRE • BONE • BUTTER" },
   "alta-marina": { name: "Alta Marina", tagline: "COASTAL • CITRUS • CHAR" },
   "negashs-ethiopian-cafe": { name: "Negash's Ethiopian Cafe", tagline: "COFFEE • INJERA • WAT" },
+  "present-tense": { name: "Present Tense", tagline: "Modern American. Rooted in Tradition." },
   "seasons-52": { name: "Seasons 52", tagline: "FRESH • SEASONAL • WOOD-FIRED • WINE BAR" },
 };
 export default function DishTemplate({
@@ -102,7 +103,7 @@ const nextHref = nextDishSlug
   const displayQuoteText =
     quoteText ??
     "One of the most memorable dishes I’ve had in years — rich, comforting, and beautifully presented.";
-  const displayQuoteSource = quoteSource ?? "Prototype Guest Review";
+  const displayQuoteSource = quoteSource ?? "Guest Review";
 
  const fallback = restaurantMeta[restaurantSlug] ?? {
     name: restaurantSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
@@ -217,10 +218,11 @@ const nextHref = nextDishSlug
         <aside className="cta-panel">
           <div className="cta-title">{ctaTitle ?? "Make It a Tuscan Night"}</div>
 
-          <div className="cta-subtitle" style={{ textAlign: "center" }}>
-            {ctaSubtitle ??
-              "This section will become CMS-controlled in a later Phase 3 step."}
-          </div>
+          {ctaSubtitle && (
+            <div className="cta-subtitle" style={{ textAlign: "center" }}>
+              {ctaSubtitle}
+            </div>
+          )}
 
           <div className="cta-buttons">
             {ctas?.length
@@ -256,9 +258,11 @@ const nextHref = nextDishSlug
               )}
           </div>
 
-          <div className="cta-note">
-            {ctaNote ?? "CTA content stays static for now (Phase 3 safety rule)."}
-          </div>
+          {ctaNote && (
+            <div className="cta-note">
+              {ctaNote}
+            </div>
+          )}
         </aside>
       </section>
 
