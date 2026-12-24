@@ -195,7 +195,7 @@ export default async function DishPage(props: {
 
   if (!dish) notFound();
 
-  const pageUrl = `https://chefs-canvas.com/${rs}/dish/${ds}`;
+  const pageUrl = `https://app.chefscanvas.io/${rs}/dish/${ds}`;
 
   const jsonLd = restaurant
     ? buildDishPageGraph(
