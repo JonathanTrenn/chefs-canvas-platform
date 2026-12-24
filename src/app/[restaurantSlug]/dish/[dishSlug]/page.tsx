@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { client } from "../../../../sanity/client";
 import DishTemplate from "../../../components/DishTemplate";
 import { buildDishPageGraph } from "../../../lib/schemaGenerator";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ type DishCta = {
 type Dish = {
   title?: string;
   description?: string;
+  menuTitle?: string;
   story?: any;
   features?: string[];
   quoteText?: string;
@@ -98,6 +100,7 @@ async function getDish(rs: string, ds: string): Promise<Dish | null> {
     ][0]{
       title,
       description,
+      "menuTitle": menu[0]->title,
       story,
       features,
       quoteText,
@@ -181,6 +184,32 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
     }
   `;
   return client.fetch(query, { rs });
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{ restaurantSlug: string; dishSlug: string }>;
+}): Promise<Metadata> {
+  const { restaurantSlug: rs, dishSlug: ds } = await props.params;
+
+  const [dish, restaurant] = await Promise.all([
+    getDish(rs, ds),
+    getRestaurant(rs),
+  ]);
+
+  if (!dish || !restaurant) {
+    return {};
+  }
+
+  const title = dish.menuTitle
+    ? `${restaurant.name} — ${dish.menuTitle} — ${dish.title}`
+    : `${restaurant.name} — ${dish.title}`;
+  const description = dish.description || dish.ingredientsSummary || `${dish.title} at ${restaurant.name}.`;
+
+  return {
+    title,
+    description,
+    robots: restaurant.isSample ? { index: false, follow: false } : undefined,
+  };
 }
 
 export default async function DishPage(props: {
