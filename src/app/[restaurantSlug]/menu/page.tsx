@@ -1,5 +1,6 @@
 ﻿import { notFound } from "next/navigation";
 import { client } from "../../../sanity/client";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
@@ -112,6 +113,30 @@ function getCourseLabel(
     if (match?.label) return match.label;
   }
   return COURSE_LABELS[courseType] ?? courseType;
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{ restaurantSlug: string }>;
+}): Promise<Metadata> {
+  const { restaurantSlug: rs } = await props.params;
+
+  const [restaurant, menuData] = await Promise.all([
+    getRestaurant(rs),
+    getMenuWithDishes(rs),
+  ]);
+
+  if (!restaurant || !menuData) {
+    return {};
+  }
+
+  const title = `${restaurant.name} — ${menuData.menu.title}`;
+  const description = menuData.menu.introText || restaurant.tagline || `The menu at ${restaurant.name}.`;
+
+  return {
+    title,
+    description,
+    robots: restaurant.isSample ? { index: false, follow: false } : undefined,
+  };
 }
 
 export default async function MenuPage(props: {
