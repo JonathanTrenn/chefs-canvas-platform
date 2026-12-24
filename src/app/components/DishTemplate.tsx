@@ -43,6 +43,7 @@ export default function DishTemplate({
   restaurantSlug,
   restaurantName,
   restaurantTagline,
+  restaurantIsSample,
   prevDishSlug,
   nextDishSlug,
 
@@ -72,9 +73,10 @@ export default function DishTemplate({
   ctaNote?: string;
   ctas?: DishCta[];
 
-  restaurantSlug: string;
+        restaurantSlug: string;
   restaurantName?: string;
   restaurantTagline?: string;
+  restaurantIsSample?: boolean;
   prevDishSlug?: string;
   nextDishSlug?: string;
 
@@ -133,6 +135,14 @@ const nextHref = nextDishSlug
       <a href="#" className="return-directory">
         ← Return to Restaurant Directory
       </a>
+
+      {restaurantIsSample && (
+        <div style={{ textAlign: "center", marginTop: "12px", marginBottom: "8px" }}>
+          <div style={{ display: "inline-block", padding: "4px 12px", borderRadius: "999px", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", background: "color-mix(in srgb, var(--text-primary) 8%, transparent)" }}>
+            Chef's Canvas Sample
+          </div>
+        </div>
+      )}
 
       <header className="top-header">
         <div className="logo-placeholder">

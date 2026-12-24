@@ -58,6 +58,7 @@ type Dish = {
 type Restaurant = {
   name?: string;
   tagline?: string;
+  isSample?: boolean;
   slug?: string;
   shortDescription?: string;
   servesCuisine?: string;
@@ -148,6 +149,7 @@ async function getRestaurant(rs: string): Promise<Restaurant | null> {
     *[_type == "restaurant" && slug.current == $rs][0]{
       name,
       tagline,
+      isSample,
       "slug": slug.current,
       shortDescription,
       servesCuisine,
@@ -272,6 +274,7 @@ export default async function DishPage(props: {
         restaurantSlug={rs}
         restaurantName={restaurant?.name}
         restaurantTagline={restaurant?.tagline}
+        restaurantIsSample={restaurant?.isSample}
         prevDishSlug={dish.prevDishSlug}
         nextDishSlug={dish.nextDishSlug}
         brandPrimaryColor={restaurant?.brandPrimaryColor}
