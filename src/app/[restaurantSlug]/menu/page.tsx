@@ -7,6 +7,7 @@ type Restaurant = {
   name: string;
   slug: string;
   tagline?: string;
+  isSample?: boolean;
   lightDarkPreference?: string;
   backgroundColor?: string;
   textPrimaryColor?: string;
@@ -58,7 +59,7 @@ const COURSE_LABELS: Record<string, string> = {
 async function getRestaurant(rs: string): Promise<Restaurant | null> {
   return client.fetch(
     `*[_type == "restaurant" && slug.current == $rs][0]{
-      name, "slug": slug.current, tagline, lightDarkPreference,
+      name, "slug": slug.current, tagline, isSample, lightDarkPreference,
             "backgroundColor": backgroundColor.hex,
       "textPrimaryColor": textPrimaryColor.hex,
       "accentColor": accentColor.hex,
@@ -147,6 +148,11 @@ export default async function MenuPage(props: {
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "24px 18px 60px" }}>
 
         <header style={{ textAlign: "center", marginBottom: "32px" }}>
+          {restaurant.isSample && (
+            <div style={{ display: "inline-block", padding: "4px 12px", borderRadius: "999px", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", background: `color-mix(in srgb, ${textColor} 8%, transparent)`, marginBottom: "16px" }}>
+              Chef's Canvas Sample
+            </div>
+          )}
           <div style={{ fontSize: "1.6rem", letterSpacing: "0.18em", textTransform: "uppercase", fontFamily: hFont, fontWeight: 700 }}>
             {restaurant.name}
           </div>
