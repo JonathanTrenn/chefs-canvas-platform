@@ -89,7 +89,7 @@ export function buildDishPageGraph(
   if (restaurant.schemaEnabled !== false) {
     const restaurantNode: Record<string, unknown> = {
       "@type": "Restaurant",
-      "@id":   `https://${restaurant.slug}.chefs-canvas.com/#restaurant`,
+      "@id":   `https://app.chefscanvas.io/${restaurant.slug}/#restaurant`,
       "name":  restaurant.name,
     };
 
@@ -226,7 +226,7 @@ export function buildDishPageGraph(
     // at that point the Restaurant → Menu → MenuSection → MenuItem hierarchy replaces this direct link.
     if (restaurant.schemaEnabled !== false) {
       menuItemNode["provider"] = {
-        "@id": `https://${restaurant.slug}.chefs-canvas.com/#restaurant`,
+        "@id": `https://app.chefscanvas.io/${restaurant.slug}/#restaurant`,
       };
     }
 
