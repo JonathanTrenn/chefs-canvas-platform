@@ -1,6 +1,6 @@
 # Chef's Canvas
 
-A restaurant menu system with dish-level storytelling and structured data for independent, chef-driven restaurants in the DC, Northern Virginia, and Maryland region.
+> A restaurant menu system with dish-level storytelling and structured data for independent, chef-driven restaurants in the DC, Northern Virginia, and Maryland region.
 
 Each restaurant on Chef's Canvas has a menu page and individual dish pages. Dish pages combine the chef's own storytelling about a dish — origin, preparation, ingredients, what makes it theirs — with video, photo, and text information along with schema.org structured data (JSON-LD), so the content is intelligible to both human readers and AI search and recommendation systems. These dish pages are shareable and also include a Call-to-Action box that can connect the dish pages to reservation systems.
 
@@ -8,4 +8,4 @@ Chef's Canvas is built and operated by InterActivate LLC.
 
 ## Resources
 
-Sitemap: machine-readable list of restaurant and dish pages.
+- [Sitemap](https://app.chefscanvas.io/sitemap.xml): machine-readable list of restaurant and dish pages.
